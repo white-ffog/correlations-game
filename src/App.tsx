@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAppStore } from '@/store/useAppStore'
 import { Home } from '@/pages/Home'
 import { GameInfo } from '@/pages/GameInfo'
@@ -25,7 +25,7 @@ export default function App() {
   if (!isLoaded) return <LoadingScreen />
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/game/:gameId/info" element={<GameInfo />} />
@@ -33,6 +33,6 @@ export default function App() {
         <Route path="/profile/edit" element={<EditProfile />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
