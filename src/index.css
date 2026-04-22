@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-0 text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-faint rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-muted; }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .card {
+    @apply bg-surface-2 border border-ink-faint/50 rounded-2xl;
+  }
+
+  .card-hover {
+    @apply card transition-colors duration-150 hover:border-ink-faint hover:bg-surface-3;
+  }
+
+  /* Accent button */
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dim text-white font-medium rounded-xl px-5 py-2.5
+           transition-all duration-150 active:scale-95 disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply border border-ink-faint/60 hover:border-ink-faint text-ink-muted hover:text-ink
+           rounded-xl px-4 py-2 text-sm transition-all duration-150 active:scale-95;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply border border-fail/40 hover:bg-fail/10 text-fail/80 hover:text-fail
+           rounded-xl px-4 py-2 text-sm transition-all duration-150 active:scale-95;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-surface-1 border border-ink-faint/50 rounded-xl px-4 py-2.5
+           text-ink placeholder-ink-faint focus:outline-none focus:border-accent/70
+           focus:ring-2 focus:ring-accent/15 transition-all duration-150 font-mono text-sm;
+  }
+
+  /* Label */
+  .label {
+    @apply text-xs font-medium tracking-widest uppercase text-ink-muted;
+  }
+
+  /* Stat badge */
+  .stat-badge {
+    @apply flex flex-col items-center gap-0.5;
+  }
+
+  .stat-badge .val {
+    @apply text-lg font-semibold text-ink font-mono;
+  }
+
+  .stat-badge .lbl {
+    @apply text-[10px] tracking-widest uppercase text-ink-muted;
+  }
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
